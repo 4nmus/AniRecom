@@ -1,7 +1,59 @@
-AniRecom is an adaptive anime recommendation system that learns from feedback loops. Each click from the user influences the end results of recommendations. It learns on previous seen animes, likes, rating etc.
 
-Run `python core.py` and select at least two liked anime to see an evaluation before your recommendations. Evaluation holds out 20% of liked titles using a fixed random seed. Only the remaining likes build the genre profile.
+# AniRecom
 
-Precision@10 is the number of held-out likes retrieved divided by 10 (even if fewer recommendations are available). Recall@10 is the fraction of held-out likes retrieved.
+AniRecom is an anime recommendation system written in Python.
+It generates recommendations based on user preferences, previously
+watched titles, ratings and feedback.
 
-Run the checks `python -m unittest discover -s tests`.
+## Features
+
+- Personalized anime recommendations
+- Genre-based preference modelling
+- Feedback-based recommendation updates
+- Recommendation evaluation
+- Automated tests
+
+## Project structure
+
+| File | Purpose |
+|---|---|
+| core.py | Main application |
+| dataset_loader.py | Dataset loading |
+| user_system.py | User profiles and preferences |
+| evaluation.py | Recommendation evaluation |
+| datasets/ | Project datasets |
+| tests/ | Automated tests |
+
+## Usage
+
+Run the application:
+
+```bash
+python core.py
+```
+
+Select at least two liked anime titles to generate recommendations
+and evaluation results.
+
+## Evaluation
+
+The evaluation uses a fixed random seed to hold out 20% of the
+user's liked titles. The remaining titles are used to construct
+the genre preference profile.
+
+The recommendations are evaluated using:
+
+- Precision@10
+- Recall@10
+
+## Tests
+
+```bash
+python -m unittest discover -s tests
+```
+
+## Limitations
+
+The quality of the evaluation depends on the number of liked titles
+provided by the user. Small user profiles may produce results that
+are not representative of overall recommendation quality.
